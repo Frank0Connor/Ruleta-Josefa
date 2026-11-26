@@ -1,6 +1,5 @@
 const DEFAULT_DATA = { ruletas: [
-  { nombre: '¿Qué comemos?', opciones: ['Pizza', 'Tacos', 'Sushi', 'Hamburguesa', 'Pasta', 'Ensalada'] },
-  { nombre: 'Retos', opciones: ['Cantar una canción', '10 flexiones', 'Bailar 30 s', 'Contar un chiste', 'Imitar a alguien', 'Hablar en rima'] }
+  
 ] };
 const PAL = ['#0078d7', '#107c10', '#881798', '#00838f', '#c2410c', '#5c2d91', '#0063b1', '#3a7d44', '#b4373d', '#4c5a6a'];
 const PAL_RED = ['#8c1c1c', '#5e1212', '#a63232', '#431010', '#7a2424', '#b04a4a'];

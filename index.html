@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruleta</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="resources/Josefa.ico"/>
+</head>
+<body>
+
+  <header>
+    <a href="#inicio" class="logo">Ruleta</a>
+    <nav>
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#castigo">Modo Castigo</a>
+      <a href="#crear">Crear Ruleta</a>
+    </nav>
+  </header>
+
+  <!-- Inicio y Modo Castigo -->
+  <main id="main">
+    <aside class="panel panel-castigo" id="panelCastigo" hidden>
+      <h2>Castigo</h2>
+      <ul class="history-list" id="castigoHist"></ul>
+    </aside>
+
+    <aside class="panel">
+      <h2>Resultados</h2>
+      <ul class="history-list" id="hist"></ul>
+    </aside>
+
+    <section class="panel wheel-area">
+      <div class="wheels">
+        <div class="wheel-box">
+          <h3>Ruleta principal</h3>
+          <div class="wheel-canvas-wrap"><canvas id="cvPrincipal" width="520" height="520"></canvas></div>
+          <button class="btn btn-primary btn-lg" id="btnGirar">Girar</button>
+        </div>
+        <div class="wheel-box" id="boxCastigo" hidden>
+          <h3>Ruleta de castigo</h3>
+          <div class="wheel-canvas-wrap">
+            <canvas id="cvCastigo" width="520" height="520"></canvas>
+            <div class="lock" id="lock">Bloqueada</div>
+          </div>
+          <button class="btn btn-castigo btn-lg" id="btnCastigo">Castigo</button>
+        </div>
+      </div>
+      <button class="btn btn-outline" id="btnReiniciar">Reiniciar ruleta</button>
+    </section>
+
+    <aside class="panel opciones">
+      <h2>Configuración</h2>
+      <div class="field"><label for="selRuleta">Ruleta</label><select id="selRuleta"></select></div>
+      <div class="field">
+        <label class="btn btn-outline btn-sm" for="fileIn" style="align-self:flex-start">Cargar archivo (.html / .json / .txt)</label>
+        <input type="file" id="fileIn" accept=".html,.json,.txt,.csv">
+        <p class="msg" id="msg"></p>
+      </div>
+      <div class="field">
+        <label for="nombre">Nueva opción</label>
+        <div class="input-row">
+          <input id="nombre" type="text" placeholder="Escribe una opción...">
+          <button class="btn btn-primary" id="btnAdd">Añadir</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lote">Agregar varias</label>
+        <textarea id="lote" placeholder="Una opción por línea"></textarea>
+        <button class="btn btn-outline btn-sm" id="btnLote" style="align-self:flex-start">Añadir todas</button>
+      </div>
+      <ul class="options-list" id="lista"></ul>
+    </aside>
+  </main>
+
+  <!-- Crear Ruleta -->
+  <main class="crear" id="vistaCrear" hidden>
+    <section class="panel">
+      <h2>Crear ruleta</h2>
+      <div class="field"><label for="crearNombre">Nombre</label><input id="crearNombre" type="text" placeholder="Ej. Retos de la noche"></div>
+      <div class="field"><label for="crearOpciones">Opciones</label><textarea id="crearOpciones" placeholder="Una opción por línea" style="min-height:220px"></textarea></div>
+      <button class="btn btn-primary" id="btnCrear">Guardar ruleta</button>
+      <p class="msg" id="msgCrear" style="margin-top:12px"></p>
+    </section>
+    <aside class="panel">
+      <h2>Mis ruletas</h2>
+      <ul class="options-list" id="listaCustom"></ul>
+      <button class="btn btn-outline btn-sm" id="btnExport" style="margin-top:12px">Exportar JSON</button>
+    </aside>
+  </main>
+
+  <!-- Animación del resultado de castigo -->
+  <div class="castigo-overlay" id="castigoOverlay" hidden>
+    <div class="castigo-texto" id="castigoTexto"><span class="castigo-shake" id="castigoMsg"></span></div>
+  </div>
+
+  <footer>Ruleta Picselito :p</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
